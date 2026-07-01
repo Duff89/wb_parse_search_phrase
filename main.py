@@ -29,9 +29,12 @@ def parse(search_phrase):
 
     product_models = []
     for raw_data in results:
-        items_info = Items.model_validate(raw_data)
-        if items_info.products:
-            product_models.extend(items_info.products)
+        try:
+            items_info = Items.model_validate(raw_data)
+            if items_info.products:
+                product_models.extend(items_info.products)
+        except Exception as err:
+            logger.error(err)
 
     logger.info("Добавляем картинки")
     product_models = add_images(product_models)
@@ -44,4 +47,4 @@ def parse(search_phrase):
 
 
 if __name__ == "__main__":
-    parse(search_phrase="кроссовки мужские")
+    parse(search_phrase="кроссовки мужские nike")

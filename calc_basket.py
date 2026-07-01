@@ -1,8 +1,6 @@
 # актуализировать можно из источника https://cdn.wbbasket.ru/api/v3/upstreams
+from bisect import bisect_left
 
-from bisect import bisect
-
-# только верхние границы
 BASKET_ENDS = [
     143, 287, 431, 719, 1007, 1061, 1115, 1169, 1313, 1601,
     1655, 1919, 2045, 2189, 2405, 2621, 2837, 3053, 3269, 3485,
@@ -11,5 +9,5 @@ BASKET_ENDS = [
 ]
 
 def calc_numb_basket(short_id: int) -> str:
-    basket = bisect(BASKET_ENDS, short_id) + 1
+    basket = bisect_left(BASKET_ENDS, short_id) + 1
     return f"{basket:02d}"

@@ -25,8 +25,8 @@ class Item(BaseModel):
     supplierId: int
     supplierRating: Optional[float] = None
     totalQuantity: int
-    nmReviewRating: Optional[float]
-    nmFeedbacks: Optional[int]
+    reviewRating: Optional[float]
+    feedbacks: Optional[int]
     pics: int
     image_links: Optional[str] = None
     root: int

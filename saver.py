@@ -73,13 +73,13 @@ class SaveWbData:
                  product.salePriceU,
                  product.wb_wallet,
                  product.brand,
-                 product.nmReviewRating,
+                 product.reviewRating,
                  product.totalQuantity,
                  product.supplierId,
                  product.supplier,
                  product.supplierRating,
                  product.image_links,
-                 product.nmFeedbacks,
+                 product.feedbacks,
                  product.entity
                  ]
             )
